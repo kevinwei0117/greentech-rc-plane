@@ -1,0 +1,106 @@
+GreenTech v7: HOW TO PRINT (Nov 23, 2026)
+=========================================
+These are the newest parts, exported straight from Onshape today (v7: 1.36 m wing, SG90 seed-door bay,
+pod wire slot, steel-wire door hinges). IGNORE every older print folder.
+
+Every file is ALREADY ROTATED the right way. Just drag it onto the bed. Do not rotate it.
+Folder "4 Unrotated originals (ignore)" is only a backup.
+
+SETTINGS FOR EVERY PART
+- 0.2 mm layers
+- SUPPORTS OFF (start a NEW project, because Creality Print remembers support from last time)
+- Infill pattern: gyroid
+- LW-PLA: about 200 C nozzle, 50-60 C bed, a bit more retraction (it strings)
+- Brim: 8 mm on the tall parts (wing 01-07, fin, rudder, stab pieces), 5 mm on everything else
+
+PRINTER HEIGHT CHECK
+The tallest parts stand 217 mm tall (wing R2/L2); the fin is 214 mm.
+Ender 3 V3 KE (240 mm tall), Bambu P1S (256 mm) and Bambu H2C all fit them.
+
+BAMBU STUDIO USERS: import the STL and do NOT press "auto orient". Supports off. Use a
+Polymaker LW-PLA profile for the LW parts.
+
+WHO PRINTS WHAT
+Only Jeremy (H2C) has LW-PLA now. Kevin gets LW-PLA tomorrow. Ethan (P1S) and Logan (KE) have regular PLA only.
+
+LW-PLA (light, big parts):
+- JEREMY, Bambu H2C (LW-PLA now): hole test, then the WHOLE WING: wing 01-07 and 20 (Mission pod).
+  If he finishes and still has LW-PLA: body 01 Nose and 02 Cockpit.
+- KEVIN, Ender 3 V3 KE (LW-PLA tomorrow): body 03 Cabin, 04 Tail cone, 05 Tail, 06 Canopy hatch,
+  07 Battery hatch, then tail 01 Stab center, 02 Stab L, 03 Stab R, 04 Fin.
+  (Also body 01 Nose and 02 Cockpit if Jeremy does not get to them.)
+
+REGULAR PLA (small strong parts). PRINT 2 OF EVERY PART: the second one is the spare for when it breaks.
+- ETHAN, Bambu P1S: the hinged control parts. HOLE TEST FIRST: the hinge holes were tuned on an Ender.
+  On the test, the 1.2 mm steel wire must slide through the smallest hole, and a 2 mm carbon rod
+  must slide through the 2.6 hole. If either is loose or stuck, tell Claude before printing these.
+  wing 08 Aileron R, 09 Aileron L, 22 Seed door R, 23 Seed door L;
+  tail 05 Rudder, 06 Elevator L, 07 Elevator R.   (2 each = 14 parts)
+- LOGAN, Ender 3 V3 KE: wing 10-17 Keys (8), 18-19 Servo covers, 21 Mission pod lid;
+  tail 08-11 Pegs (4); body 08 Motor guard (regular PLA: it takes the hits).   (2 each = 32 parts)
+
+HOLE TEST (folder "0 Test piece"): EVERY printer prints this first. It is 15-20 minutes.
+Holes from left to right: 8.7 (carbon tube), 4.8 (M4 wing bolt), 4.4 (M3 heat-set insert),
+3.5 (#4 screw clearance), 2.6 (#4 screw pilot / gear wire), 2.0 (1.2 mm steel door wire).
+The CAD holes are drawn bigger because the Ender prints holes 0.3-0.4 mm small.
+Bambu printers may print holes truer, so they may come out LOOSE.
+PASS: the 8 mm carbon tube slides through the big hole snugly, with no wobble.
+If the tube wobbles or will not go in: STOP and tell Claude before printing the wing.
+
+PRINT ORDER (start small, so a mistake only costs a small print)
+1. TEST FIRST (about 1 hour): Wing 22 Seed door R + Wing 10 Key + Tail 08 Peg.
+   Check: the 1.2 mm steel wire slides through the door hinge holes. The key and peg are snug, not loose.
+2. Wing 01 Wing center. Check: both 8 mm carbon tubes slide in all the way to the stop.
+3. Wing 02 R1 root. Check: tubes slide through, key fits the center, gear wire goes up its hole.
+4. If 2 and 3 fit: everything else, wing first, then body, then tail.
+
+WHAT TO PRINT EACH PART IN
+Part                                  Material   Walls   Infill
+WING
+01 Wing center                        LW-PLA     3       30%
+02-03 R1, L1 roots (gear)             LW-PLA     3       30%
+04-07 R2, L2, R3 tip, L3 tip          LW-PLA     2       10%
+08-09 Ailerons (snap-off supports     PLA        3       30%
+       are built in, break them off)
+10-17 Keys (8)                        PLA        -       100%
+18-19 Servo covers                    PLA        -       100%
+20 Mission pod                        LW-PLA     2       10%
+21 Mission pod lid                    PLA        -       100%
+22-23 Seed doors                      PLA        3       100%
+BODY
+01 Nose                               LW-PLA     3       35%
+02-05 Cockpit, Cabin, Tail cone, Tail LW-PLA     2       10%
+06-07 Canopy and battery hatches      LW-PLA     2       15%
+08 Motor guard                       PLA        3       30%
+TAIL
+01 Stab center                        LW-PLA     3       30%
+02-03 Stab L, R                       LW-PLA     2       10%
+04 Fin                                LW-PLA     2       15%
+05 Rudder                             PLA        3       30%
+06-07 Elevators (L has no supports,   PLA        3       30%
+       R has snap-off supports)
+08-11 Pegs (4)                        PLA        -       100%
+
+WEIGH EVERY PART when it comes off the printer and write it down.
+The total gives the real flying weight, which is data for the project.
+
+What Claude checked (Nov 23)
+- All 42 parts are closed solids with no loose floating pieces.
+- Every part fits the 220 x 220 bed in the rotation given.
+- Layer check: 0 floating spots on every part except tiny specks under 1 mm2
+  (Cabin 5, Tail cone 3, Fin 2). Those are the same kind that printed fine before.
+- All 39 wing screw holes: no screw path touches a carbon tube.
+What Claude could NOT check: how tight the fits feel on each printer (that is what the hole test is for),
+first-layer stick, and ground clearance (measure the wheel and gear leg).
+
+UPDATE Nov 23 night: wing pieces 02-07 re-exported with POINTED (45-degree) inside ribs instead of flat ones.
+Widest bridge inside the wing went from about 24 mm to about 10 mm. +4.9 cm3 of plastic for the whole wing (~4 g).
+Checked after the change: 0 islands, tubes clear, servos clear, servo-wire tunnel clear for a 10 mm rod.
+
+UPDATE Nov 23 late (final hole check). Every hole in all 42 parts was measured. Changes:
+- Gear-leg holes (wing R1/L1 + nose) 2.6 -> 2.75 mm for the 2.1 mm steel leg (prints ~2.4 on an Ender).
+- Motor guard + firewall + motor screw holes -> 3.6 mm for M3 (3.2 printed ~2.85, too small for a 3 mm screw).
+- Hatch hinge pin holes 2.3 -> 2.0 mm for a 1.2 mm STEEL wire pin (no filament).
+- Servo cover screw holes 2.4 -> 2.6 mm.
+- R1 gear block made the same size as L1: the two roots now differ by ~3 cm3 (was ~17), so the plane is not lopsided.
+- "Hole test" replaced by "Fit test - PRINT FIRST" (5 rows x 4 sizes). Everyone prints it first.
