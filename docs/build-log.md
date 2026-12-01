@@ -24,20 +24,20 @@
 ## Nov 25 - first real weights (LW-PLA, Kevin Ender)
 - Stab L 19 g, Stab R 19 g, Stab center 11 g (49 g total; file-based upper estimate was ~70 g). Prints feel sturdy. Profile: Polymaker LW-PLA, flow 0.98.
 
-## Nov 28: the Tail tore, Tail v3
-- My PETG Tail reprint tore at the front ring when I pulled the supports out. PETG supports weld to PETG. I checked the file: the Tail needs NO supports, so Tail v3 prints with supports off.
-- The battery strap couldn't pass under the battery floor because a center rib was in the way. I cut a slit in the floor from the top and trimmed the side ribs.
+## Nov 28: the Tail tore so i made Tail v3
+- my PETG tail reprint tore at the front ring when i pulled the supports out. PETG supports basically weld to PETG. i checked the file and the tail doesn't even need supports, so Tail v3 prints with supports off
+- the battery strap couldn't go under the battery floor because a rib in the middle was blocking it. i cut a slit in the floor from the top and trimmed the side ribs
 
-## Nov 29: wing keys, gyro research, elevator trouble
-- Printed the 8 wing keys (top keys have holes 9 mm apart, bottom keys 17 mm).
-- The elevators were stiff, squeaked, and the left one lagged behind the right. The carbon rod twists about 15x more than steel wire would over the ~130 mm from the horn to the left elevator. Lube helped the squeak but not the lag.
+## Nov 29: wing keys, gyro stuff, elevator problems
+- printed the 8 wing keys (top keys have holes 9 mm apart, bottom keys 17 mm)
+- the elevators were stiff and squeaky and the left one lagged behind the right one. the carbon rod twists like 15x more than steel would over the ~130 mm from the horn to the left elevator. spray fixed the squeak but not the lag
 
 ## Nov 30: elevators v8
-- My dad took the elevators off. Super glue doesn't stick to the smooth carbon rod or fill the gap, so I switched to epoxy on a sanded rod.
-- Measured the old files: the elevator knuckle ends were only 0.2 mm from the stab, so the plastic rubbed. v8: 0.8 mm end gaps, 0.55 mm around, knuckles 3.9 mm wide, 3 glue windows per elevator. The stab files didn't change (checked: 0 difference). Swing is clear to 49 degrees both ways, and the overhang check shows 0 problems.
-- Stab L broke and got reprinted. The painted support under the tip grew through the hinge knuckle slots, and that print was ruined. Rule now: paint support only 5 mm or more behind the knuckles, and check the preview for support near any hole. Never melt holes; drill them with a 2.5 mm bit by hand.
-- Made a crash-test plate (2 hollow balls + 2 tubes, 1 mm skin) to test a rubber spray against bare plastic.
+- my dad took the elevators off. super glue straight up does not stick to smooth carbon and can't fill gaps, so now it's epoxy on a sanded rod
+- measured the old files: the elevator knuckle ends were only 0.2 mm from the stab so the plastic rubbed. v8 has 0.8 mm end gaps, 0.55 mm around, knuckles 3.9 mm wide, and 3 glue windows per elevator. the stab files didn't change at all (checked, 0 difference). swings 49° both ways, overhang check found 0 problems
+- my dad broke Stab L so i reprinted it. the painted support under the tip grew right through the hinge knuckle slots and ruined that print. new rule: only paint support 5+ mm behind the knuckles and check the preview for support near ANY hole. and don't melt holes, drill them with a 2.5 mm bit by hand
+- made a crash test plate (2 hollow balls + 2 tubes, 1 mm skin) to see if the rubber spray my dad got is worth the weight
 
 ## Dec 1: sim with the RadioLink
-- My FlySky radio eats AA batteries, so I hooked my dad's RadioLink R8EF receiver to the ESP32 sim bridge (CH1-4 signal to GPIO 4-7, power from 3V3). The receiver has to be in PWM mode (red light). The RadioLink sends left-stick up/down on CH2, so in the sim: throttle = axis 2 (inverted), elevator = axis 3, aileron = axis 1, rudder = axis 4, and pitch + yaw inverted.
-- Everything on the elevators and Stab L is glued with epoxy and drying.
+- my FlySky eats AA batteries way too fast so i hooked my dad's RadioLink R8EF receiver to the ESP32 sim thing (CH1-4 signal to GPIO 4-7, power from 3V3). the receiver has to be in PWM mode (red light). the RadioLink puts the left stick up/down on CH2, so in the sim: throttle = axis 2 (inverted), elevator = axis 3, aileron = axis 1, rudder = axis 4, and pitch + yaw inverted
+- the elevators and Stab L are all glued with epoxy and drying
