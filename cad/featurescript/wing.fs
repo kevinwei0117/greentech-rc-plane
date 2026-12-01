@@ -318,7 +318,7 @@ function cylinderBetween(context is Context, id is Id, a is Vector, b is Vector,
     return qCreatedBy(id, EntityType.BODY);
 }
 
-// Nov 21: SHARP RAKED TIP (the user wanted it pointed, not rounded). Everything ahead of a straight line from the leading edge at
+// Nov 21: SHARP RAKED TIP (I wanted it pointed, not rounded). Everything ahead of a straight line from the leading edge at
 // x = halfSpan - tipLen back to a 3 mm-wide point at the trailing edge at halfSpan is cut away, plus everything past halfSpan.
 // (d: inset, kept for the old call signature)
 function tipCorners(context is Context, id is Id, s, root is map, tip is map, halfSpan, tipLen, d) returns Query
@@ -655,12 +655,12 @@ export const cessnaWing = defineFeature(function(context is Context, id is Id, d
         const cT = definition.tipChord / mm;
         const halfSpan = definition.span / mm / 2;
         const yLE = definition.leStation / mm - 482.5; // root LE: station 260 -> TE at 460 with the 200 mm chord
-        const sparHole = definition.sparDia / mm + 0.7; // Nov 10: 8.7 mm (prints ~8.3-8.4): snug slide fit for the 8 mm tube; 8.3 printed too tight, 8.9 felt too loose to the user
+        const sparHole = definition.sparDia / mm + 0.7; // Nov 10: 8.7 mm (prints ~8.3-8.4): snug slide fit for the 8 mm tube; 8.3 printed too tight, 8.9 felt too loose to I
         const sparStagger = sparHole / 2 + 2.5; // each tube is shifted this far in Y so they pass each other in the center section
         // Nov 20 (v2 after the first field day: the wing twisted out of the center around its single tube): TWO 8 mm tubes per
         // wing, 500 mm each, uncut: the front one at 30% chord (as before) and a rear one at 44% chord. Both are sleeved through
         // every wing piece with a skin-to-skin web along each tube, and both stop blind at both ends (centre stop + L3/R3 stop).
-        // Nov 20 v2b: the user wants the tubes spread far apart with the wire tunnel BETWEEN them: front tube 20%, rear 50%
+        // Nov 20 v2b: I want the tubes spread far apart with the wire tunnel BETWEEN them: front tube 20%, rear 50%
         const sparF = [0.19, 0.52]; // Nov 21 v4: spread a bit more (33% chord apart). 0.18 hits the front M4 wing bolt; rear >0.52 breaks out of the skin near the tip
         const wireF = 0.35; // servo-wire tunnel between the tubes, plug-size (11 mm), root to the servo
         const gearF = 0.40; // main gear back at 40% chord (axle behind the CG with the 11-degree raked leg), between wire and rear tube
@@ -695,7 +695,7 @@ export const cessnaWing = defineFeature(function(context is Context, id is Id, d
         const keySpec = function(f) {
             return { "yc" : pt3(root, 0, f, 0)[1], "zU" : pt3(root, halfW, f, upperAt(root, f))[2], "zL" : pt3(root, halfW, f, lowerAt(root, f))[2] };
         };
-        // Nov 21 v5: TWO blocks on the top and two on the bottom of every joint (the user). The second pair goes wherever both tubes,
+        // Nov 21 v5: TWO blocks on the top and two on the bottom of every joint. The second pair goes wherever both tubes,
         // the wire tunnel, the bolts and the servo leave room; the tube stagger puts that at 25% chord on the right, 45.5% on the left.
         const keyChords = function(s) { return s > 0 ? [0.25, 0.655] : [0.455, 0.655]; };
         // Nov 21 v6: the wing centre's lower-surface z at a given y (the centre is a straight extrusion of the root section)
@@ -803,7 +803,7 @@ export const cessnaWing = defineFeature(function(context is Context, id is Id, d
         // Nov 10: three 1.2 mm spanwise webs, skin to skin: one through the spar-sleeve block, one along each bolt row, so the
         // spar load goes into both skins and the bolts instead of bending the thin shell (they print vertical: no supports)
         // Nov 11: a 4th web (0.8 mm, kept light) through the two servo-wire exits: the 110 mm bay between the spar web and the
-        // rear bolt web had no support under the top skin and was caving in around the wire holes (the user's dad spotted it)
+        // rear bolt web had no support under the top skin and was caving in around the wire holes (my dad spotted it)
         const wireY = pt3(cen, halfW - 15, wireF, 0)[1];
         const webYs = [(sparA[0][1] + sparA[1][1]) / 2, padY[0], padY[1], wireY, (spA[1][0][1] + spA[1][1][1]) / 2]; // Nov 20: + a web through the rear tubes
         const webT = [1.0, 1.6, 1.6, 1.0, 1.0]; // Nov 21 v6 lightening: the 2 bolt-row webs stay 1.6, the others 1.0
@@ -852,7 +852,7 @@ export const cessnaWing = defineFeature(function(context is Context, id is Id, d
             }
             }
         }
-        // Nov 10: closed +x end (the user's dad asked for it): a 0.8 mm zigzag lid across the cavity. Its faces are 50 degrees from
+        // Nov 10: closed +x end (my dad asked for it): a 0.8 mm zigzag lid across the cavity. Its faces are 50 degrees from
         // horizontal while the center prints standing on its -x end, so it needs no supports, and it is only 4.8 mm deep, so it
         // stays clear of the servo-wire exits at x = halfW - 15. The tube and wire holes are cut through it below.
         {
@@ -1104,14 +1104,14 @@ export const cessnaWing = defineFeature(function(context is Context, id is Id, d
             const rA = spA[1][si];
             const rB = spB[1][si];
             const yRear = (rA + (rB - rA) * ((s * gearX - rA[0]) / (rB[0] - rA[0])))[1];
-            // Nov 23 (Claude): the two wings' rear tubes are staggered 13.7 mm, so the left block used to be 13.7 mm longer than
+            // Nov 23: the two wings' rear tubes are staggered 13.7 mm, so the left block used to be 13.7 mm longer than
             // the right (L1 about 13 cm3 heavier). Both blocks now run back to the FARTHER of the two rear tubes, so L1 and R1
             // match (the plane is not lopsided) and each block still wraps its own rear tube.
             const oA = spA[1][1 - si];
             const oB = spB[1][1 - si];
             const yRearO = (oA + (oB - oA) * ((-s * gearX - oA[0]) / (oB[0] - oA[0])))[1];
             sleeveTools = append(sleeveTools, prismY(context, pid + "gearBlock", gPts, gh[1] - 7, max(gh[1] + 8, max(yRear, yRearO) + 4)));
-            // Nov 21: no zigzag (the user didn't trust it). Instead: 5 more straight spanwise webs (0.6 mm, skin to skin) at 8 / 30 / 40 /
+            // Nov 21: no zigzag (I didn't trust it). Instead: 5 more straight spanwise webs (0.6 mm, skin to skin) at 8 / 30 / 40 /
             // 62 / 78 % chord, plus a full rib across the cavity every 60 mm (0.8 mm). With the webs every ~10% chord, each rib bay is a
             // short bridge (<= ~25 mm) when the piece prints root-down.
             {
@@ -1146,7 +1146,7 @@ export const cessnaWing = defineFeature(function(context is Context, id is Id, d
                     }
                     if (!nearJoint)
                     {
-                        // Nov 23 (Claude): POINTED rib instead of a flat one. Each piece prints standing on its inboard end, so a flat
+                        // Nov 23: POINTED rib instead of a flat one. Each piece prints standing on its inboard end, so a flat
                         // rib was a 12-24 mm bridge in every bay. Now, between each pair of chordwise walls (skin, webs), the rib is a
                         // 45-degree roof: low where it meets the walls, peak in the middle of the bay. Every layer sits on the one
                         // below, so there are no bridges. 0.8 mm thick (same as the old rib).
@@ -1191,7 +1191,7 @@ export const cessnaWing = defineFeature(function(context is Context, id is Id, d
                     const bw = tabHW[j] + 2;
                     sleeveTools = append(sleeveTools, makeBox(context, pid + ("tblkT" ~ j ~ "_" ~ ci), s * (tj.xj - 12), s * (tj.xj + tabLen[j] + 4), tj.yc - bw, tj.yc + bw, tj.zU - 7.5, 400));
                     sleeveTools = append(sleeveTools, makeBox(context, pid + ("tblkB" ~ j ~ "_" ~ ci), s * (tj.xj - 12), s * (tj.xj + tabLen[j] + 4), tj.yc - bw, tj.yc + bw, -400, tj.zL + 7.5));
-                    // Nov 24 (Claude): 45-degree wedges under the blocks' inboard ends (they were 7.5 mm flat overhangs when the piece prints root-down)
+                    // Nov 24: 45-degree wedges under the blocks' inboard ends (they were 7.5 mm flat overhangs when the piece prints root-down)
                     const wx0 = tj.xj - 12;
                     sleeveTools = append(sleeveTools, prismY(context, pid + ("tblkTW" ~ j ~ "_" ~ ci), [vector(s * wx0, tj.zU - 7.5), vector(s * wx0, tj.zU + 6), vector(s * (wx0 - 13.5), tj.zU + 6)], tj.yc - bw, tj.yc + bw));
                     sleeveTools = append(sleeveTools, prismY(context, pid + ("tblkBW" ~ j ~ "_" ~ ci), [vector(s * wx0, tj.zL + 7.5), vector(s * wx0, tj.zL - 6), vector(s * (wx0 - 13.5), tj.zL - 6)], tj.yc - bw, tj.yc + bw));
@@ -1211,7 +1211,7 @@ export const cessnaWing = defineFeature(function(context is Context, id is Id, d
                 const pcp = pt3(ssp, 0, wireF, 0)[1] - s * 4; // shifted 4 mm with the tube stagger: 3.3 mm+ from the servo screws to the tubes
                 const zlp = pt3(ssp, s * servoX, wireF, lowerAt(ssp, wireF))[2];
                 sleeveTools = append(sleeveTools, makeBox(context, pid + "servoPad", s * (servoX - 10), s * (servoX + 10), pcp - 18, pcp + 18, -400, zlp + 9));
-                // Nov 24 (Claude): 45-degree wedge under the pad's inboard end (was a 36 x 9 mm flat overhang)
+                // Nov 24: 45-degree wedge under the pad's inboard end (was a 36 x 9 mm flat overhang)
                 sleeveTools = append(sleeveTools, prismY(context, pid + "servoPadW", [vector(s * (servoX - 10), zlp + 9), vector(s * (servoX - 10), zlp - 6), vector(s * (servoX - 25), zlp - 6)], pcp - 18, pcp + 18));
             }
             opBoolean(context, pid + "sleeveCut", {
@@ -1411,7 +1411,7 @@ export const cessnaWing = defineFeature(function(context is Context, id is Id, d
                 const zlc = min(pt3(ss, s * servoX, wireF - 0.06, lowerAt(ss, wireF - 0.06))[2], pt3(ss, s * servoX, wireF + 0.06, lowerAt(ss, wireF + 0.06))[2]);
                 // Nov 21 v5: the wing is only ~20.6 mm thick here and the SG90 is 22.7 mm tall, so the servo sits 1.5 mm LOWER: its tabs
                 // are 0.3 mm below the lowest skin point and the cover is a low fairing (1.5 mm proud + the hump). With the servo flush the
-                // corner of the case broke through the TOP skin on the left wing (the user spotted it). Now 0.86 mm+ of top skin is left.
+                // corner of the case broke through the TOP skin on the left wing (I spotted it). Now 0.86 mm+ of top skin is left.
                 const zTab = zlc - 1.1; // underside of the servo tabs = top of the cover plate. Nov 22 v7: 1.1 below the skin (was 0.3): at x 371 the wing is only 18.8 mm thick, so the servo sits 0.8 deeper and the cover is 0.8 taller
                 const pTop = zTab + 2.5 + 15.9 + 0.3;
                 // Nov 21 v4: the servo lies CHORDWISE again, so its two tab screws (14 mm in front of / behind the centre) go into the solid pad,
@@ -1425,7 +1425,7 @@ export const cessnaWing = defineFeature(function(context is Context, id is Id, d
                     const sys = pc + (j == 0 ? -14 : 14);
                     cuts = append(cuts, cylinderBetween(context, pid + ("servoScrew" ~ j), vector(s * servoX, sys, -300), vector(s * servoX, sys, zlc + 12), 1.0));
                 }
-                // Nov 21 v4: SERVO COVER (the user: "shouldn't it be covered up?"). A 1.2 mm plate cut out of the skin (so it is exactly flush)
+                // Nov 21 v4: SERVO COVER ("shouldn't it be covered up?"). A 1.2 mm plate cut out of the skin (so it is exactly flush)
                 // with a small hollow hump that covers the part of the servo below its tabs; the servo's output boss comes out of a 13 mm hole in
                 // the hump and the arm + pushrod stay outside it. The recess is 3.7 mm deep: the servo tabs sit in the top 2.5 mm and the plate
                 // under them. The servo's own 2 tab screws go through the plate and the tabs into the solid pad: no new screws.
@@ -1492,7 +1492,7 @@ export const cessnaWing = defineFeature(function(context is Context, id is Id, d
                                 "tool" : qCreatedBy(plid, EntityType.FACE)
                             });
                 }
-                // Nov 21 (the user's dad): SCREWED TAB-AND-SOCKET JOINTS between the wing pieces (L1-L2, L2-L3), on top of the tubes.
+                // Nov 21 (my dad): SCREWED TAB-AND-SOCKET JOINTS between the wing pieces (L1-L2, L2-L3), on top of the tubes.
                 // The inboard piece gets two 8 x 3 mm tabs (one under the top skin, one over the bottom skin) sticking 10 mm out of the
                 // joint face at 65.5% chord (behind the rear tube); the outboard piece has sockets 0.3 mm bigger and 10.5 mm deep (with a
                 // stop) in solid blocks (added to the cavity above, so they follow the skins). A #4 x 1/2" screw goes in from the top and

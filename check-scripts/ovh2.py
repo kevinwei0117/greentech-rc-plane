@@ -1,5 +1,5 @@
 import sys,os,glob,numpy as np, manifold3d as m3
-sys.path.insert(0,os.path.expanduser('~/Downloads/GreenTech handoff for Gemini/check scripts'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0,os.path.dirname(__file__))
 from islands2 import load
 from ovh import ROT,to_world

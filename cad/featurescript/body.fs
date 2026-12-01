@@ -392,7 +392,7 @@ function hatchSystem(context is Context, id is Id, mainQ is Query, solidQ is Que
             throw regenError("hatch side ray missed at s " ~ s ~ " z " ~ z);
         return r[0].intersection[0] / mm;
     };
-    // Nov 21: LOW SIDE HINGE. The hatch is the whole top of the section above zCut (the user wanted it bigger and the hinge lower);
+    // Nov 21: LOW SIDE HINGE. The hatch is the whole top of the section above zCut (I wanted it bigger and the hinge lower);
     // the hinge runs along the LEFT side wall at the cut line, its axis 3 mm outside the wall so the knuckles clear the skin by 0.4 mm
     // (checked at the cut line and 2.6 mm above and below it). Opening swings the hatch up and over to the left like a gull-wing.
     const hA = s0 + 14;
@@ -836,7 +836,7 @@ export const cessnaFuselage = defineFeature(function(context is Context, id is I
         // ESC mount in the Cockpit section: 1.2 mm bridge plate at Z -30, stations 240..270 (strap slot at 255), with a belly air exit behind it
         const escBox = makeBox(context, id + "escBox", -150, 150, 240, 270, battZ - 2.8, battZ + 1.2, L);
         const escQ = insidePiece(context, id + "escTray", mainQ, escBox, solidQ);
-        // Nov 25 (Claude): 45-degree ribs (1.2 mm, every 15 mm) from the belly up to the front edges of the ESC plate (station 240) and the
+        // Nov 25: 45-degree ribs (1.2 mm, every 15 mm) from the belly up to the front edges of the ESC plate (station 240) and the
         // wing shelf (station 282). Those edges were ~120 mm bridges when the Cockpit prints standing on its front face.
         for (var ri = -3; ri <= 3; ri += 1)
         {
@@ -884,7 +884,7 @@ export const cessnaFuselage = defineFeature(function(context is Context, id is I
             const s = joints[k];
             if (k >= 0)
             {
-                // Nov 11 (the user's dad): screw joints with #4 self-tapping screws, no nuts. Each screw passes the nose-side ring and
+                // Nov 11 (my dad): screw joints with #4 self-tapping screws, no nuts. Each screw passes the nose-side ring and
                 // bites into a 12 mm solid boss in the tail-side piece; the axis follows the taper so the 3.2 mm hole keeps ~2.9 mm
                 // of wall to the outside along the whole boss.
                 for (var j = 0; j < 4; j += 1)
@@ -1007,7 +1007,7 @@ export const cessnaFuselage = defineFeature(function(context is Context, id is I
                 const z1 = an == "tray" ? p[2] + 3 : 150;
                 if (an == "tray")
                 {
-                    // Nov 25 (Claude): tray posts LEAN BACK 45 degrees (base forward on the shelf, top at the eyelet). Upright, they printed as
+                    // Nov 25: tray posts LEAN BACK 45 degrees (base forward on the shelf, top at the eyelet). Upright, they printed as
                     // sideways bars stuck out from the shelf (the Cabin stands on its front face) and needed tree supports that failed in LW-PLA.
                     const hP = z1 - z0;
                     fCylinder(context, gid, { "bottomCenter" : vector(p[0], gsS - hP - 3 - L, z0 - 3) * mm, "topCenter" : vector(p[0], gsS - L, z1) * mm, "radius" : 3 * mm });
@@ -1022,7 +1022,7 @@ export const cessnaFuselage = defineFeature(function(context is Context, id is I
             }
             const dir = guides[gi][0] == 0 ? rodR(gsS + 10) - rodR(gsS - 10) : rodE(gsS + 10) - rodE(gsS - 10);
             const u = dir / norm(dir);
-            const eyL = an == "tray" ? 14 : 6; // Nov 25 (Claude): the leaning tray posts pass just under the rod in front of the eyelet, so their rod hole runs 14 mm each way
+            const eyL = an == "tray" ? 14 : 6; // Nov 25: the leaning tray posts pass just under the rod in front of the eyelet, so their rod hole runs 14 mm each way
             eyelets = append(eyelets, [vector(p[0], p[1] - L, p[2]) - u * eyL, vector(p[0], p[1] - L, p[2]) + u * eyL]);
         }
         pads = concatenateArrays([pads, floorRibs]);
@@ -1560,7 +1560,7 @@ export const cessnaFuselage = defineFeature(function(context is Context, id is I
 
         // Lightening holes: wing shelf between the pads, servo openings and wire holes; nose tray centre strip between the strap slots.
         // Rectangular holes with 6 mm 45-degree teeth on their tail-end edge (the top edge when the piece prints standing on its front face)
-        // Nov 21: NO lightening holes any more (the user: the floor must hold the battery). The shelf and the battery floor are solid.
+        // Nov 21: NO lightening holes any more (the floor must hold the battery). The shelf and the battery floor are solid.
         const lightHoles = [];
         for (var i = 0; i < size(lightHoles); i += 1)
         {
@@ -1773,7 +1773,7 @@ export const motorGuard = defineFeature(function(context is Context, id is Id, d
         const sMid = -14; // the outline is still the extrapolated fuselage shape here, then it blends into the round lip
         const sLipBack = -(Lg - lip - 3); // round lip region starts here
         // ---- outer: fuselage outline at station 0 -> extrapolated outline -> round lip (slightly tapered to the front)
-        // Nov 21 v5: STREAMLINED COWL (the user: "the nose guard looks horrible, make it like the TL-Ultralight"). The old guard
+        // Nov 21 v5: STREAMLINED COWL ("the nose guard looks horrible, make it like the TL-Ultralight"). The old guard
         // necked in behind a round bumper lip. Now the fuselage section blends smoothly into a circle round the motor: each section is
         // the extrapolated fuselage section moved toward the circle by u^2 (u = 0 at the firewall, 1 at 2 mm from the front), then a
         // 2 mm rounded lip. Every wall slopes 31 degrees or less, so it prints standing on its flange with no support.

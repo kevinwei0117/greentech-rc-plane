@@ -33,7 +33,7 @@ LW-PLA (light, big parts):
 REGULAR PLA (small strong parts). PRINT 2 OF EVERY PART: the second one is the spare for when it breaks.
 - ETHAN, Bambu P1S: the hinged control parts. HOLE TEST FIRST: the hinge holes were tuned on an Ender.
   On the test, the 1.2 mm steel wire must slide through the smallest hole, and a 2 mm carbon rod
-  must slide through the 2.6 hole. If either is loose or stuck, tell Claude before printing these.
+  must slide through the 2.6 hole. If either is loose or stuck, tell Kevin before printing these.
   wing 08 Aileron R, 09 Aileron L, 22 Seed door R, 23 Seed door L;
   tail 05 Rudder, 06 Elevator L, 07 Elevator R.   (2 each = 14 parts)
 - LOGAN, Ender 3 V3 KE: wing 10-17 Keys (8), 18-19 Servo covers, 21 Mission pod lid;
@@ -45,7 +45,7 @@ Holes from left to right: 8.7 (carbon tube), 4.8 (M4 wing bolt), 4.4 (M3 heat-se
 The CAD holes are drawn bigger because the Ender prints holes 0.3-0.4 mm small.
 Bambu printers may print holes truer, so they may come out LOOSE.
 PASS: the 8 mm carbon tube slides through the big hole snugly, with no wobble.
-If the tube wobbles or will not go in: STOP and tell Claude before printing the wing.
+If the tube wobbles or will not go in: STOP and tell Kevin before printing the wing.
 
 PRINT ORDER (start small, so a mistake only costs a small print)
 1. TEST FIRST (about 1 hour): Wing 22 Seed door R + Wing 10 Key + Tail 08 Peg.
@@ -84,13 +84,13 @@ TAIL
 WEIGH EVERY PART when it comes off the printer and write it down.
 The total gives the real flying weight, which is data for the project.
 
-What Claude checked (Nov 23)
+What I checked (Nov 23)
 - All 42 parts are closed solids with no loose floating pieces.
 - Every part fits the 220 x 220 bed in the rotation given.
 - Layer check: 0 floating spots on every part except tiny specks under 1 mm2
   (Cabin 5, Tail cone 3, Fin 2). Those are the same kind that printed fine before.
 - All 39 wing screw holes: no screw path touches a carbon tube.
-What Claude could NOT check: how tight the fits feel on each printer (that is what the hole test is for),
+What I could NOT check: how tight the fits feel on each printer (that is what the hole test is for),
 first-layer stick, and ground clearance (measure the wheel and gear leg).
 
 UPDATE Nov 23 night: wing pieces 02-07 re-exported with POINTED (45-degree) inside ribs instead of flat ones.

@@ -1,0 +1,57 @@
+import matplotlib; matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch
+INK='#1f2733'; MUT='#5b6574'
+C={'pow':'#d9534f','sig':'#2f6fd0','i2c':'#2a9d6f','usb':'#7a4fc9'}
+def box(ax,x,y,w,h,t,s='',fc='#ffffff',ec='#9aa6b5'):
+    ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=0.02,rounding_size=0.12',fc=fc,ec=ec,lw=1.6))
+    ax.text(x+w/2,y+h/2+(0.16 if s else 0),t,ha='center',va='center',fontsize=12.5,weight='bold',color=INK)
+    if s: ax.text(x+w/2,y+h/2-0.2,s,ha='center',va='center',fontsize=9.5,color=MUT)
+def wire(ax,pts,c,lab=None,lp=0.5,dy=0.12):
+    xs,ys=zip(*pts); ax.plot(xs,ys,color=c,lw=2.4,solid_capstyle='round')
+    if lab:
+        i=len(pts)//2-1 if len(pts)>2 else 0; (x0,y0),(x1,y1)=pts[i],pts[i+1]
+        ax.text(x0+(x1-x0)*lp,y0+(y1-y0)*lp+dy,lab,fontsize=9,color=c,ha='center',weight='bold')
+fig,(a,b)=plt.subplots(1,2,figsize=(18,9),gridspec_kw={'width_ratios':[1.45,1]})
+for ax in (a,b): ax.set_xlim(0,10); ax.set_ylim(0,10); ax.axis('off')
+fig.patch.set_facecolor('#f7f8fa')
+fig.suptitle('GreenTech electronics',fontsize=24,weight='bold',color=INK,x=0.03,ha='left',y=0.975)
+a.set_title('In the plane',fontsize=16,color=INK,loc='left',weight='bold')
+box(a,0.15,7.6,2.4,1.1,'4S LiPo','Zeee 1500 mAh, XT60',fc='#fdecea')
+box(a,3.6,7.6,2.4,1.1,'ESC 40 A','3-4S, BEC powers RX',fc='#fdecea')
+box(a,7.0,7.6,2.6,1.1,'Motor','Radial 2218 1180 KV, 10x4.5',fc='#fdecea')
+box(a,3.6,4.4,2.4,1.5,'FlySky receiver','6 channels, bound to\nFS-TH9X transmitter',fc='#eaf1fb')
+box(a,0.15,2.1,1.85,1.0,'Aileron servos','2x FT9G (Y-lead)')
+box(a,2.2,2.1,1.8,1.0,'Elevator','SG90')
+box(a,4.2,2.1,1.8,1.0,'Rudder','SG90')
+box(a,6.2,2.1,1.9,1.0,'Seed doors','5 g servo')
+box(a,7.0,4.5,2.8,1.3,'Science pod (planned)','XIAO ESP32-S3 logger\nmicroSD',fc='#eaf6f0')
+box(a,6.4,0.2,1.7,0.9,'IR thermometer','MLX90614',fc='#eaf6f0')
+box(a,8.3,0.2,1.6,0.9,'GPS','BN-180',fc='#eaf6f0')
+wire(a,[(2.6,8.15),(3.6,8.15)],C['pow'])
+wire(a,[(6.0,8.15),(7.0,8.15)],C['pow'],'3-phase')
+wire(a,[(4.8,7.6),(4.8,5.9)],C['sig']); a.text(4.95,6.75,'CH3 throttle\n+ 5 V from BEC',fontsize=9,color=C['sig'],weight='bold',va='center')
+wire(a,[(3.9,4.4),(3.9,3.6),(1.05,3.6),(1.05,3.1)],C['sig']); a.text(1.2,3.25,'CH1',fontsize=9,color=C['sig'],weight='bold')
+wire(a,[(4.3,4.4),(4.3,3.4),(3.1,3.4),(3.1,3.1)],C['sig']); a.text(3.25,3.15,'CH2',fontsize=9,color=C['sig'],weight='bold')
+wire(a,[(5.1,4.4),(5.1,3.1)],C['sig'])
+a.text(5.25,3.25,'CH4',fontsize=9,color=C['sig'],weight='bold')
+wire(a,[(5.6,4.4),(5.6,3.6),(7.1,3.6),(7.1,3.1)],C['sig']); a.text(7.25,3.25,'CH5',fontsize=9,color=C['sig'],weight='bold')
+wire(a,[(6.0,5.15),(7.0,5.15)],C['pow'],'5 V')
+wire(a,[(7.6,4.5),(7.6,3.4),(8.6,3.4),(8.6,2.0),(7.25,2.0),(7.25,1.1)],C['i2c'])
+a.text(8.75,2.6,'I2C',fontsize=9,color=C['i2c'],weight='bold')
+wire(a,[(9.2,4.5),(9.2,1.1)],C['i2c']); a.text(9.3,2.6,'UART',fontsize=9,color=C['i2c'],weight='bold')
+b.set_title('Flight-sim bridge (built and working)',fontsize=16,color=INK,loc='left',weight='bold')
+box(b,0.3,7.4,3.6,1.3,'FS-TH9X','transmitter, 2.4 GHz',fc='#eaf1fb')
+box(b,0.3,4.2,3.6,1.5,'FlySky receiver','PWM out, CH1-CH4',fc='#eaf1fb')
+box(b,5.6,4.2,3.9,1.5,'ESP32-S3','reads pulses 1070-1905 us\nmaps to -127..127',fc='#f1ecfb')
+box(b,5.6,7.4,3.9,1.3,'Computer','USB gamepad\n"GreenTech TH9X Sim"',fc='#f1ecfb')
+b.annotate('',xy=(2.1,5.75),xytext=(2.1,7.4),arrowprops=dict(arrowstyle='->',lw=2.2,color=MUT,linestyle='--'))
+b.text(2.25,6.5,'radio',fontsize=10,color=MUT)
+for i,(g,ch) in enumerate([(4,'CH1'),(5,'CH2'),(6,'CH3'),(7,'CH4')]):
+    y=5.5-i*0.3; wire(b,[(3.9,y),(5.6,y)],C['sig']); b.text(4.75,y+0.04,f'{ch} > GPIO {g}',fontsize=8.5,color=C['sig'],ha='center',va='bottom')
+wire(b,[(5.6,4.32),(3.9,4.32)],C['pow']); b.text(4.75,3.95,'3V3 powers receiver',fontsize=8.5,color=C['pow'],ha='center')
+wire(b,[(7.55,5.7),(7.55,7.4)],C['usb']); b.text(7.7,6.5,'USB HID',fontsize=10,color=C['usb'],weight='bold')
+b.text(0.3,2.6,'Why: practise on a flight simulator with the real transmitter\nbefore risking the plane.\n\nLessons: the board\'s 5 V pin gave no power, so the receiver runs\non 3.3 V; signal goes straight to the GPIO (a resistor divider\nkilled it); a low transmitter battery (8.9 V) also drops the link.',fontsize=10.5,color=INK,va='top',linespacing=1.5)
+from matplotlib.lines import Line2D
+fig.legend(handles=[Line2D([],[],color=v,lw=3,label=k) for k,v in [('power',C['pow']),('servo / PWM signal',C['sig']),('sensor bus',C['i2c']),('USB',C['usb'])]],loc='lower left',ncol=4,frameon=False,fontsize=11,bbox_to_anchor=(0.03,0.0))
+plt.tight_layout(rect=(0,0.04,1,0.95)); plt.savefig('../docs/images/renders/5_electronics.png',dpi=110,facecolor=fig.get_facecolor())

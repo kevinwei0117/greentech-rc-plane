@@ -1,5 +1,5 @@
 import sys,os,glob,numpy as np, manifold3d as m3
-sys.path.insert(0,os.path.expanduser('~/Downloads/GreenTech handoff for Gemini/check scripts'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from islands2 import load
 ROT={'+z':[0,0,0],'-z':[180,0,0],'+x':[0,-90,0],'-x':[0,90,0],'+y':[90,0,0],'-y':[-90,0,0]}
 def to_world(pt,ax,zmin):

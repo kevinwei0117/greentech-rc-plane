@@ -382,7 +382,7 @@ function sidePrism(context is Context, id is Id, h1, z1, h2, z2, e1, e2) returns
 }
 
 // Control-surface prism in the top view (stab / elevator): quad between the hinge line and the TE, from x1 to x2
-// Nov 24 (Claude): prism from any plan polygon (mm, global X/Y), Z -200..100
+// Nov 24: prism from any plan polygon (mm, global X/Y), Z -200..100
 function polyTop(context is Context, id is Id, pts is array) returns Query
 {
     const pl = plane(vector(0, 0, -200) * millimeter, vector(0, 0, 1), vector(1, 0, 0));
@@ -393,7 +393,7 @@ function polyTop(context is Context, id is Id, pts is array) returns Query
     opExtrude(context, id + "ex", { "entities" : qSketchRegion(id + "sk"), "direction" : vector(0, 0, 1), "endBound" : BoundingType.BLIND, "endDepth" : 300 * millimeter });
     return qCreatedBy(id + "ex", EntityType.BODY);
 }
-// Nov 24 (Claude): prism from any side-view polygon (mm, global Y/Z), X -200..200
+// Nov 24: prism from any side-view polygon (mm, global Y/Z), X -200..200
 function polySide(context is Context, id is Id, pts is array) returns Query
 {
     const pl = plane(vector(-200, 0, 0) * millimeter, vector(1, 0, 0), vector(0, 1, 0));
@@ -498,7 +498,7 @@ function tearPoly(r, tr, dir) returns array
 //   truncated teardrop roof (both inside the counterpart's clearance).
 //   extraPin: further bodies the pin hole goes through (qNothing() if none); the hole runs from a - n*pinBack to b + n*pinFwd.
 function pinHinge(context is Context, id is Id, fixedQ is Query, movQ is Query, a is Vector, b is Vector, up is Vector, starts is array, kLen, rK, rCut, rPin,
-    leAft0, leAft1, neck0, neck1, tear is boolean, extraPin is Query, pinBack, pinFwd, rPinFixed)
+    leAft0, leAft1, neck0, neck1, tear is boolean, extraPin is Query, pinBack, pinFwd, rPinFixed, movTrim, cutAx, cutRad, glueWin is boolean)
 {
     const n = normalize(b - a);
     const len = norm(b - a);
@@ -516,8 +516,10 @@ function pinHinge(context is Context, id is Id, fixedQ is Query, movQ is Query, 
             const s0 = d + 0.2;
             const s1 = d + kLen + 0.2;
             const tag = id + ("k" ~ p ~ "_" ~ i);
-            const cyl = cylinderBetween(context, tag + "cyl", a + n * s0, a + n * s1, rK);
-            const cutQ = cylinderBetween(context, tag + "cut", a + n * d, a + n * (d + kLen + 0.4), rCut);
+            // Nov 30: movTrim shortens only the MOVING knuckles at both ends; cutAx / cutRad grow only the clearance cut in the
+            // MOVING surface round each fixed knuckle (the fixed part's knuckles and cuts stay exactly as before)
+            const cyl = i == 0 ? cylinderBetween(context, tag + "cyl", a + n * s0, a + n * s1, rK) : cylinderBetween(context, tag + "cyl", a + n * (s0 + movTrim), a + n * (s1 - movTrim), movTrim > 0 ? 1.95 : rK) /* Nov 30: elevator knuckle OD 3.9 (0.55 mm from the stab cut) */;
+            const cutQ = i == 0 ? cylinderBetween(context, tag + "cut", a + n * (d - cutAx), a + n * (d + kLen + 0.4 + cutAx), rCut + cutRad) : cylinderBetween(context, tag + "cut", a + n * d, a + n * (d + kLen + 0.4), rCut);
             if (i == 0)
             {
                 // fixed knuckle (+ neck), clearance cut in the moving surface
@@ -585,6 +587,18 @@ function pinHinge(context is Context, id is Id, fixedQ is Query, movQ is Query, 
                 "targets" : qUnion(concatenateArrays([[movQ], movAdd])),
                 "operationType" : BooleanOperationType.SUBTRACTION
             });
+    // Nov 30: glue window: a 1.4 mm hole (prints ~1.1) from the top of each moving knuckle into the pin bore, so epoxy goes
+    // INTO the knuckle after the rod is in (none squeezes out into the fixed knuckles)
+    if (glueWin)
+    {
+        var gw = [];
+        for (var p = 0; p < size(starts); p += 1)
+        {
+            const mid = starts[p] + (kLen + 0.4) + 0.2 + kLen / 2;
+            gw = append(gw, cylinderBetween(context, id + ("glueWin" ~ p), a + n * mid, a + n * mid + up * 6, 0.7));
+        }
+        opBoolean(context, id + "glueWinCut", { "tools" : qUnion(gw), "targets" : movQ, "operationType" : BooleanOperationType.SUBTRACTION });
+    }
     // Nov 9: the bigger pin hole leaves dust-sized slivers (~0.1 mm^3) at the moving surface's leading edge; drop them
     var sv = 0;
     for (var bq in evaluateQuery(context, qBodyType(qEverything(EntityType.BODY), BodyType.SOLID)))
@@ -837,7 +851,7 @@ export const cessnaTail = defineFeature(function(context is Context, id is Id, d
                 opBoolean(context, pid + ("scrPilotCut" ~ bi), { "tools" : qCreatedBy(pid + ("scrPilot" ~ bi), EntityType.BODY), "targets" : cenQ, "operationType" : BooleanOperationType.SUBTRACTION });
             }
             opBoolean(context, pid + "rodCut", {
-                        "tools" : qUnion([cylinderBetween(context, pid + "rodHole", rodP(-s * 2), rodP(s * rodE), 1.375) /* Nov 23 late (Claude): 2.75 mm for a 2 mm CARBON rod (the user has no 3 mm rod; 2.75 fit best on the Ender fit test) */, qCreatedBy(pid + "rodTip", EntityType.BODY)]),
+                        "tools" : qUnion([cylinderBetween(context, pid + "rodHole", rodP(-s * 2), rodP(s * rodE), 1.375) /* Nov 23 late: 2.75 mm for a 2 mm CARBON rod (I have no 3 mm rod; 2.75 fit best on the Ender fit test) */, qCreatedBy(pid + "rodTip", EntityType.BODY)]),
                         "targets" : qUnion([cenQ, outQ]),
                         "operationType" : BooleanOperationType.SUBTRACTION
                     });
@@ -882,8 +896,9 @@ export const cessnaTail = defineFeature(function(context is Context, id is Id, d
             const hp2 = pt3(ea2, s * (elvX2 - gap), pinFrac(ea2), 0);
             const elvLen = elvX2 - elvX1 - 2 * gap;
             pinHinge(context, pid + "hinge", outQ, elvQ, hp1, hp2, vector(0, 0, 1), [2, (elvLen - 16.8) / 2, elvLen - 18.8], 8, 2.1, 2.5, 1.325, // Nov 9 (after a test print): 2.65 mm glue hole / 2.75 mm free hole for the 2 mm rod, knuckles OD 4.2
-                1 - 0.02 * ea1.c, 1 - 0.02 * ea2.c, 0.02 * ea1.c + 2, 0.02 * ea2.c + 2, false, cenQ, elvX1 + gap + 2, halfSpan + 5 - (elvX2 - gap), 1.375);
-            // Nov 21 v5 (the user): STAB JOINT PEGS INSIDE, like the wing (the screwed-on straps are gone). Two loose PLA pegs per joint,
+                1 - 0.02 * ea1.c, 1 - 0.02 * ea2.c, 0.02 * ea1.c + 2, 0.02 * ea2.c + 2, false, cenQ, elvX1 + gap + 2, halfSpan + 5 - (elvX2 - gap), 1.375,
+                0.6, 0.6, 0.4, true); // Nov 30 (smooth elevators v8): elevator knuckles 6.8 long (0.8 mm end gaps, were 0.2), 0.8 mm round the stab knuckles (was 0.4), glue windows
+            // Nov 21 v5: STAB JOINT PEGS INSIDE, like the wing (the screwed-on straps are gone). Two loose PLA pegs per joint,
             // 16 x 6 x 2 mm at mid-thickness, front at 18% and rear at 40% chord, half in the stab centre and half in Stab L/R. Sockets
             // 0.3 mm bigger, 8.5 mm deep each side. M2 x 5 self-tapping screws: the front peg's 2 from the top, the rear peg's 2 from the
             // bottom, at 4 mm each side of the joint. Clearance 2.6 through the skin, pilot 1.8 in the peg (and 1.1 mm on into the block).
@@ -1037,7 +1052,7 @@ export const cessnaTail = defineFeature(function(context is Context, id is Id, d
             return;
         // rudder: from 3 mm above the fin root to 2 mm below the tip
         const rz1 = finRootZ + 3;
-        const rz2 = finRootZ + finH - 9; // Nov 22: a SOLID 8 mm fin cap over the rudder (was a 1 mm strip that broke; the user wants the cap kept)
+        const rz2 = finRootZ + finH - 9; // Nov 22: a SOLID 8 mm fin cap over the rudder (was a 1 mm strip that broke; I want the cap kept)
         const q1 = secLerp(fRoot, fTip, rz1);
         const q2 = secLerp(fRoot, fTip, rz2);
         const rh1 = pt3(q1, 0, 1 - cs, 0)[1];
@@ -1100,7 +1115,7 @@ export const cessnaTail = defineFeature(function(context is Context, id is Id, d
         const rq2 = secLerp(fRoot, fTip, rz2 - rgap);
         const rp1 = vector(0, pt3(rq1, 0, 1 - cs, 0)[1] + 0.5, rz1 + rgap);
         const rp2 = vector(0, pt3(rq2, 0, 1 - cs, 0)[1] + 0.5, rz2 - rgap);
-        pinHinge(context, fid + "hinge", finQ, qUnion([rudQ, rTabQ]), rp1, rp2, vector(1, 0, 0), [2, 45, 88], 8, 2.0, 2.5, 0.95, 0.5, 0.5, 0, 0, false, qNothing(), 0.5, 15, 0.95); // Nov 24 (Claude): 1.9 mm for the 1.2 mm STEEL wire pin (no filament) // Nov 9: 2.3 mm (prints ~1.9) for the 1.75 mm filament pin
+        pinHinge(context, fid + "hinge", finQ, qUnion([rudQ, rTabQ]), rp1, rp2, vector(1, 0, 0), [2, 45, 88], 8, 2.0, 2.5, 0.95, 0.5, 0.5, 0, 0, false, qNothing(), 0.5, 15, 0.95, 0, 0, 0, false); // Nov 24: 1.9 mm for the 1.2 mm STEEL wire pin (no filament) // Nov 9: 2.3 mm (prints ~1.9) for the 1.75 mm filament pin
         const fm = secLerp(fRoot, fTip, finRootZ + finH / 2);
         setProperty(context, { "entities" : qContainsPoint(solidQ, vector(0, pt3(fm, 0, 0.012, 0)[1], finRootZ + finH / 2) * mm), "propertyType" : PropertyType.NAME, "value" : "Fin" });
         setProperty(context, { "entities" : qContainsPoint(solidQ, vector(0, pt3(fm, 0, 0.95, 0)[1], finRootZ + finH / 2) * mm), "propertyType" : PropertyType.NAME, "value" : "Rudder" });

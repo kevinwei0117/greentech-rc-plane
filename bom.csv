@@ -1,0 +1,32 @@
+Part,What it's for,Qty,Each ($),Link,Store,Have it
+GY-906-DCI MLX90614 IR thermometer (5 deg FOV),Measures ground temperature from the air (science data),1,24.79,https://www.amazon.com/s?k=GY-906-DCI+MLX90614ESF-DCI,Amazon,FALSE
+Seeed Studio XIAO ESP32S3 Sense,Data logger in the mission pod (has microSD slot),1,13.99,https://makezine.com/products/boards/seeed-xiao-esp32s3-sense,Make:,FALSE
+microSD card 32 GB,Stores the logged temperature + GPS data,1,6.00,https://www.amazon.com/s?k=32GB+microSD+card,Amazon,FALSE
+Servo extension cable 12 in (300 mm) male-female,Aileron servos and seed-door servo reach the receiver,3,2.75,https://www.pololu.com/product/2184,Pololu,FALSE
+LiPo voltage checker / low-voltage alarm 1-8S,Check the 4S flight battery before and after each flight,1,6.00,https://www.getfpv.com/batteries/battery-accessories/1-8s-lipo-battery-voltage-tester-low-voltage-buzzer-alarm.html,GetFPV,FALSE
+Thin CA glue,Locks the elevator hinge rod and pushrod ends,1,5.00,https://www.amazon.com/s?k=thin+CA+glue+hobby,Amazon,FALSE
+AA batteries 8-pack,Transmitter (it dropped to 8.9 V and lost the link),1,8.00,https://www.amazon.com/s?k=AA+batteries+8+pack,Amazon,FALSE
+Polymaker PolyLite LW-PLA 1.75 mm 0.8 kg,Filament for the outer wing pieces (Louis prints them),1,29.99,https://shop.polymaker.com/products/polylite-lw-pla,Polymaker,FALSE
+Polymaker PolyLite LW-PLA 1.75 mm 0.8 kg,Filament for the body tail and inner wing,2,29.99,https://shop.polymaker.com/products/polylite-lw-pla,Polymaker,TRUE
+Regular PLA 1 kg,Ailerons elevators rudder keys pegs servo covers (printed by friends),2,17.99,https://www.amazon.com/s?k=PLA+filament+1.75mm+1kg,Amazon,TRUE
+FlySky FS-TH9X transmitter,Flies the plane (also drives the flight sim),1,79.99,https://www.amazon.com/s?k=FlySky+FS-TH9X,Amazon,TRUE
+FlySky 6-channel receiver,Receives the transmitter's commands,1,14.99,https://www.amazon.com/s?k=FlySky+FS-R6B+receiver,Amazon,TRUE
+Flite Test Power Pack C Radial v2 (2218 1180 KV motor + 40 A ESC + 10x4.5 props),Motor and speed controller,1,64.99,https://www.amazon.com/s?k=Flite+Test+Power+Pack+C+Radial,Amazon,TRUE
+Zeee 4S 1500 mAh 120C LiPo (XT60),Flight battery,1,22.50,https://www.amazon.com/s?k=Zeee+4S+1500mAh+120C,Amazon,TRUE
+SkyRC B6neo charger,Charges the LiPo,1,34.99,https://www.amazon.com/s?k=SkyRC+B6neo,Amazon,TRUE
+SG90 9 g servo,Elevator rudder and seed doors,3,2.00,https://www.amazon.com/s?k=SG90+servo,Amazon,TRUE
+FT9G 9 g servo,Ailerons (one per wing),2,5.99,https://www.amazon.com/s?k=FT9G+servo,Amazon,TRUE
+Servo Y-lead,Both ailerons on channel 1,1,2.99,https://www.amazon.com/s?k=servo+Y+lead,Amazon,TRUE
+8 mm carbon fiber tube,Wing spars (2 per wing half),4,6.50,https://www.amazon.com/s?k=8mm+carbon+fiber+tube,Amazon,TRUE
+2 mm carbon fiber rod,Stab spar and pushrod middles,1,9.99,https://www.amazon.com/s?k=2mm+carbon+fiber+rod,Amazon,TRUE
+1.2 mm steel wire,Hinge pins and pushrod ends,1,5.99,https://www.amazon.com/s?k=1.2mm+music+wire,Amazon,TRUE
+1/8 in (3 mm) steel wire,Landing gear legs,1,4.99,https://www.amazon.com/s?k=1%2F8+music+wire,Amazon,TRUE
+2 in foam wheel,Landing gear (3 wheels),3,3.00,https://www.amazon.com/s?k=2+inch+rc+foam+wheel,Amazon,TRUE
+Wheel collar for 1/8 in wire,Holds the wheels on,6,1.00,https://www.amazon.com/s?k=wheel+collar+1%2F8,Amazon,TRUE
+#4 x 1/2 in self-tapping screws,Wing joints keys gear clamps body joints,1,6.99,https://www.amazon.com/s?k=%234+x+1%2F2+self+tapping+screw,Amazon,TRUE
+M3 screw nut and heat-set insert kit,Mission pod and motor guard,1,14.99,https://www.amazon.com/s?k=M3+screw+nut+heat+set+insert+kit,Amazon,TRUE
+M2 x 5 self-tapping screws (pack),Tail pegs and servos,1,5.99,https://www.amazon.com/s?k=M2+x+5+self+tapping+screw,Amazon,TRUE
+5-minute epoxy,Elevator hinge rod and motor-guard nuts,1,5.99,https://www.amazon.com/s?k=5+minute+epoxy,Amazon,TRUE
+Velcro strap,Holds the battery,1,4.99,https://www.amazon.com/s?k=velcro+battery+strap,Amazon,TRUE
+BN-180 GPS,Logs where each temperature reading was taken,1,14.99,https://www.amazon.com/s?k=Beitian+BN-180+GPS,Amazon,TRUE
+ESP32-S3 dev board,USB joystick bridge for flight-sim practice,1,9.99,https://www.amazon.com/s?k=ESP32-S3+devkit,Amazon,TRUE

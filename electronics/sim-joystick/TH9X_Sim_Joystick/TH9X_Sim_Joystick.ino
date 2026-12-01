@@ -1,9 +1,11 @@
-// GreenTech: FlySky TH9X -> FlySky receiver -> ESP32-S3 -> USB joystick for RC simulators
-// Board: YD-ESP32-23 (ESP32-S3-N16R8). Plug the Mac into the port marked "USB" (native USB), not "COM".
-// Receiver signals go through a voltage divider (1k in series, 2k to GND) into GPIO 4, 5, 6, 7.
-// Receiver power: receiver + to the board's 5V pin, receiver - to GND.
+// GreenTech: RC transmitter -> receiver -> ESP32-S3 -> USB joystick for RC flight sims
+// Board: YD-ESP32-23 (ESP32-S3-N16R8). Plug the computer into the port marked "USB" (native USB), not "COM".
+// Wiring that works (tested Nov 23 and Dec 1): receiver signal pins straight into GPIO 4, 5, 6, 7 (CH1-CH4), NO resistors.
+// Receiver power: receiver + to the board's 3V3 pin (the 5V pin gets no power from USB on this board), receiver - to GND.
 //
-// Channels (TH9X, Mode 2): CH1 aileron, CH2 elevator, CH3 throttle, CH4 rudder.
+// Works with my FlySky TH9X + FS-R6B and with my dad's RadioLink + R8EF (R8EF must be in PWM mode = red LED;
+// press its ID SET button twice quickly to switch). The RadioLink sends left-stick up/down on CH2, so in the sim:
+// throttle = axis 2 (inverted), elevator = axis 3, aileron = axis 1, rudder = axis 4.
 
 #include "USB.h"
 #include "USBHIDGamepad.h"
