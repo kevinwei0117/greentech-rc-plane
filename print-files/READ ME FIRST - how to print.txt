@@ -21,7 +21,7 @@ BAMBU STUDIO USERS: import the STL and do NOT press "auto orient". Supports off.
 Polymaker LW-PLA profile for the LW parts.
 
 WHO PRINTS WHAT
-Only Jeremy (H2C) has LW-PLA now. Kevin gets LW-PLA tomorrow. Ethan (P1S) and Logan (KE) have regular PLA only.
+Only Jeremy (H2C) has LW-PLA now. I get LW-PLA tomorrow. Ethan (P1S) and Logan (KE) have regular PLA only.
 
 LW-PLA (light, big parts):
 - JEREMY, Bambu H2C (LW-PLA now): hole test, then the WHOLE WING: wing 01-07 and 20 (Mission pod).
@@ -33,7 +33,7 @@ LW-PLA (light, big parts):
 REGULAR PLA (small strong parts). PRINT 2 OF EVERY PART: the second one is the spare for when it breaks.
 - ETHAN, Bambu P1S: the hinged control parts. HOLE TEST FIRST: the hinge holes were tuned on an Ender.
   On the test, the 1.2 mm steel wire must slide through the smallest hole, and a 2 mm carbon rod
-  must slide through the 2.6 hole. If either is loose or stuck, tell Kevin before printing these.
+  must slide through the 2.6 hole. If either is loose or stuck, tell me before printing these.
   wing 08 Aileron R, 09 Aileron L, 22 Seed door R, 23 Seed door L;
   tail 05 Rudder, 06 Elevator L, 07 Elevator R.   (2 each = 14 parts)
 - LOGAN, Ender 3 V3 KE: wing 10-17 Keys (8), 18-19 Servo covers, 21 Mission pod lid;
@@ -45,7 +45,7 @@ Holes from left to right: 8.7 (carbon tube), 4.8 (M4 wing bolt), 4.4 (M3 heat-se
 The CAD holes are drawn bigger because the Ender prints holes 0.3-0.4 mm small.
 Bambu printers may print holes truer, so they may come out LOOSE.
 PASS: the 8 mm carbon tube slides through the big hole snugly, with no wobble.
-If the tube wobbles or will not go in: STOP and tell Kevin before printing the wing.
+If the tube wobbles or will not go in: STOP and tell me before printing the wing.
 
 PRINT ORDER (start small, so a mistake only costs a small print)
 1. TEST FIRST (about 1 hour): Wing 22 Seed door R + Wing 10 Key + Tail 08 Peg.
@@ -104,3 +104,11 @@ UPDATE Nov 23 late (final hole check). Every hole in all 42 parts was measured. 
 - Servo cover screw holes 2.4 -> 2.6 mm.
 - R1 gear block made the same size as L1: the two roots now differ by ~3 cm3 (was ~17), so the plane is not lopsided.
 - "Hole test" replaced by "Fit test - PRINT FIRST" (5 rows x 4 sizes). Everyone prints it first.
+
+UPDATE Dec 1
+- Tail is now "05 Tail v3" (thicker front end, no supports needed. PETG supports tore my last one apart).
+- Elevators are v8: bigger knuckle gaps (0.8 mm at the ends) and 3 glue windows each. Print in normal PLA,
+  4 walls, 40% infill, supports OFF, lying flat exactly as they load.
+- Stab L/R: if you paint a support under the tip, keep it 5+ mm BEHIND the hinge knuckles
+  (docs/images/13_stab_L_where_to_paint_support.png). Never melt a tight hole, drill it with a 2.5 mm bit by hand.
+- extras/: wing keys plate (5 top + 5 bottom) and a crash test plate (2 hollow balls + 2 tubes).

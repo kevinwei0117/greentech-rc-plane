@@ -712,7 +712,7 @@ export const cessnaTail = defineFeature(function(context is Context, id is Id, d
                         "operationType" : BooleanOperationType.SUBTRACTION
                     });
             // cavities: centre cell, two outer cells (rib at ribMid), tip cell trimmed with the inset ellipse
-            const cellBounds = [[-0.3, cenHalf - 0.8], [cenHalf + 0.8, ribMid + 0.3], [ribMid - 0.3, halfSpan - 10.5]]; // Nov 21 handoff: solid last 10 mm (the tips broke) // Nov 11: mid rib = zigzag too (below) // Nov 11: the flat mid wall is replaced by a zigzag wall (below)
+            const cellBounds = [[-0.3, cenHalf - 0.8], [cenHalf + 0.8, ribMid + 0.3], [ribMid - 0.3, halfSpan - 10.5]]; // Nov 21: solid last 10 mm (the tips broke) // Nov 11: mid rib = zigzag too (below) // Nov 11: the flat mid wall is replaced by a zigzag wall (below)
             var cells = [];
             for (var c = 0; c < 3; c += 1)
             {
@@ -720,7 +720,7 @@ export const cessnaTail = defineFeature(function(context is Context, id is Id, d
                 const xb = cellBounds[c][1];
                 const sa = secLerp(sRoot, sTip, xa);
                 const sb = secLerp(sRoot, sTip, xb);
-                const hiA = c == 0 ? 0.80 : (c == 1 ? pinFrac(sa) - 0.04 : 0.56); // inner cell follows the straight hinge; tip cell stops at 56% (cavity >= 2 mm thick) (Nov 21 handoff)
+                const hiA = c == 0 ? 0.80 : (c == 1 ? pinFrac(sa) - 0.04 : 0.56); // inner cell follows the straight hinge; tip cell stops at 56% (cavity >= 2 mm thick) (Nov 21)
                 const hiB = c == 0 ? 0.80 : (c == 1 ? pinFrac(sb) - 0.04 : 0.56);
                 const loC = c == 2 ? 0.06 : 0.03;
                 const ca = drawProfile(context, pid + ("cellA" ~ c), s * xa, innerItems(sa, wall, loC, hiA));
@@ -1020,7 +1020,7 @@ export const cessnaTail = defineFeature(function(context is Context, id is Id, d
             const zb = fz[2 * c + 1];
             const sa = secLerp(fRoot, fTip, za);
             const sb = secLerp(fRoot, fTip, zb);
-            const hiF = c == 0 ? 0.61 : (c == 1 ? 0.57 : 0.50); // Nov 21 handoff: the cavity stops where the section is still >= 4 mm thick: 61 / 57 / 50 % up the fin
+            const hiF = c == 0 ? 0.61 : (c == 1 ? 0.57 : 0.50); // Nov 21: the cavity stops where the section is still >= 4 mm thick: 61 / 57 / 50 % up the fin
             const ca = drawProfileOn(context, fid + ("cellA" ~ c), finPlane(za), innerItems(sa, wall, 0.05, hiF));
             const cb = drawProfileOn(context, fid + ("cellB" ~ c), finPlane(zb), innerItems(sb, wall, 0.05, hiF));
             fcells = append(fcells, loftTwo(context, fid + ("cell" ~ c), ca, cb));
