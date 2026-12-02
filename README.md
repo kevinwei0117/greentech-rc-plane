@@ -12,7 +12,7 @@ the point isn't just to fly it. i want it to carry a little science pod with an 
 - **Material:** LW-PLA (it foams so it's lighter) for the big parts, normal PLA for hinges, keys, pegs and control surfaces
 - **Weight:** around 1.8 kg ready to fly (based on the real part weights)
 - **Motor:** Radial 2218 1180 kV, 40 A ESC, 10x4.5 prop, 4S 1500 mAh LiPo
-- **Radio:** FlySky FS-TH9X
+- **Radio:** FlySky FS-TH9X in the plane, my dad's RadioLink R8EF for the sim
 - **Look:** Cessna style high wing (the stab tip is shaped like a Cessna 400)
 
 ## What's in here
@@ -48,6 +48,29 @@ start with `print-files/READ ME FIRST - how to print.txt`.
 - the elevators were squeaky and out of sync so i redesigned them (v8) with bigger gaps and glue windows. printed and glued now, check `docs/build-log.md`
 - the flight sim works with my dad's RadioLink and an ESP32
 - next up: join the wing, bench test the electronics, balance it, then first flight
+
+## Pictures
+
+real photos of the build are coming soon. for now here's the CAD and the stuff i checked.
+
+| | |
+|---|---|
+| ![exploded](docs/images/renders/2_exploded.png) | ![underside](docs/images/renders/3_underside.png) |
+| all the parts pulled apart | from underneath |
+| ![top](docs/images/renders/4_top_view.png) | ![pod](docs/images/pod_layout.png) |
+| top view | what goes in the science pod |
+| ![elevators](docs/images/12_smooth_elevators_old_vs_new.png) | ![tail v3](<docs/images/Tail v3 - dorsal ridge fix.png>) |
+| old vs new (v8) elevators, way bigger gaps | Tail v3 |
+| ![pegs](docs/images/tail_pegs.png) | ![nose](docs/images/nose_before_after.png) |
+| stab pegs | nose before / after |
+
+### wiring
+
+![electronics](docs/images/renders/5_electronics.png)
+
+the sim joystick wiring (RadioLink receiver to the ESP32, no resistors, power from 3V3):
+
+![sim wiring](electronics/sim-joystick/WIRING.png)
 
 ## Onshape API keys
 

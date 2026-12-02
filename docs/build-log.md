@@ -41,3 +41,4 @@
 ## Dec 1: sim with the RadioLink
 - my FlySky eats AA batteries way too fast so i hooked my dad's RadioLink R8EF receiver to the ESP32 sim thing (CH1-4 signal to GPIO 4-7, power from 3V3). the receiver has to be in PWM mode (red light). the RadioLink puts the left stick up/down on CH2, so in the sim: throttle = axis 2 (inverted), elevator = axis 3, aileron = axis 1, rudder = axis 4, and pitch + yaw inverted
 - the elevators and Stab L are all glued with epoxy and drying
+- redrew the wiring pictures: sim side is the RadioLink now (the old one still had the resistors and 5V that didn't work), GPS is the BF-180, pod is my friend's ESP32. added a pictures section to the readme
