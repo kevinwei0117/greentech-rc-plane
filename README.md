@@ -1,77 +1,29 @@
+Onshape (my CAD): https://cad.onshape.com/documents/eccbbccfc206dbbafecff0ff/w/12914e8a107c7de16e6711c6/e/01156038032d9cb7d9d406a1
+
 # GreenTech RC Plane
 
-ok so this is my 3D printed RC plane. i designed the whole thing from scratch in Onshape using FeatureScript, so the plane is basically code. me and my friends printed it on 4 different printers and i'm building it with my dad.
+This is my 3D printed RC plane. I designed the plane myself, and the Onshape CAD is a rough model that shows its overall shape.  the printed plane though is got help from ai. I’m building it with my dad, and my friends helped print the parts on four different printers. the plane is already printed we plaen on frlying it osmetime this weak.
 
-the point isn't just to fly it. i want it to carry a little science pod with an IR thermometer and a GPS that log how hot the ground is, so i can make a heat map of a field. later it's also getting a seed drop bay.
+I want to use the plane to carry a small science pod with an IR thermometer and GPS. It should record ground temperatures so I can make a heat map of a field. I’d also like to add a seed drop bay later. this is if the plane actually flys though
 
-![The whole plane](docs/images/renders/1_assembled.png)
+## What broke on v1
 
-## Specs
+The elevators on v1 squeaked and didn’t move together properly. I changed the design for v8 by making the gaps bigger and adding glue windows. I printed the new elevators and glued them on. I know its a lot of versions but it is becaues I kep tfindihgn erros inthe cad and also after some parts were done pritng ing I found internal supports beig put on the isnde and such. 
 
-- **Wingspan:** 1.36 m, 7 wing pieces that slide onto two 8 mm carbon tubes
-- **Material:** LW-PLA (it foams so it's lighter) for the big parts, normal PLA for hinges, keys, pegs and control surfaces
-- **Weight:** around 1.8 kg ready to fly (based on the real part weights)
-- **Motor:** Radial 2218 1180 kV, 40 A ESC, 10x4.5 prop, 4S 1500 mAh LiPo
-- **Radio:** FlySky FS-TH9X in the plane, my dad's RadioLink R8EF for the sim
-- **Look:** Cessna style high wing (the stab tip is shaped like a Cessna 400)
+## Printing and what I learned
 
-## What's in here
+We printed the parts on my Ender 3 V3 KE and my friends’ Bambu printers. I learned that the holes came out about 0.3 to 0.4 mm too small, so I printed a test strip and adjusted the hole sizes before printing the rest. So then wehn we put in the carbonr odes and liek the weires and steel wires the holes would fit snug if I wanted it to and have a loose touch to it on th leevators and also the ruder so it can spin freely.
 
-| Folder | What it is |
-|---|---|
-| `cad/featurescript/` | the CAD as code: `wing.fs`, `body.fs`, `tail.fs` |
-| `cad/tools/onshape.py` | uploads the code to Onshape and exports STLs (you need your own API keys) |
-| `print-files/` | every part as an STL, already rotated for printing, plus the print settings |
-| `check-scripts/` | python scripts i run on the STLs before printing: floating parts, overhangs, hole fits, hinge swing |
-| `electronics/sim-joystick/` | ESP32-S3 code that turns an RC receiver into a USB joystick so i can practice in a flight sim |
-| `docs/` | how the design works, my build log, and pictures |
+I keep supports off inside sealed parts like the wing, stabilizer, and fin. If a part needs support, I only add a small amount and keep it away from hinges and holesn because supports in those spots can get stuck or stop the parts from fitting.
 
-## How i build it
+For this plane, I swithced frok regular pla to  using LW-PLA for the big parts to keep them light, and regular PLA for hinges, keys, pegs, and control surfaces where the fit needs to be more exact. I didn’t use PETG for the main airframe in this version mostly ecaue I dont have a lot of petg snd also becaues no parts needded it to be suprt sturdy.
 
-1. **design it in code.** every hole, rib and hinge is a number, so if something doesn't fit it's a one line fix
-2. **fit test first.** my printers make holes like 0.3-0.4 mm too small, so i printed a test strip and sized every hole off that
-3. **check before printing.** the scripts catch stuff that would print in mid air or need supports stuck inside a sealed part
-4. **print it.** parts are split between my Ender 3 V3 KE and my friends' Bambus
-5. **weigh everything.** real weights > guesses
+## Electronics
 
-## Printing
+The plane setup includes a Radial 2218 1180 kV motor, a 40 A ESC, a 10x4.5 propeller, a 4S 1500 mAh LiPo battery, a FlySky FS-TH9X radio, and servos for the controls.
 
-start with `print-files/READ ME FIRST - how to print.txt`.
+The science pod with its IR thermometer and GPS is still a future addition. I also made a separate flight simulator joystick using an ESP32-S3 and an RC receiver. My dad’s RadioLink R8EF is used with the simulator.
 
-- **LW-PLA:** 210 °C first layer then 205, bed 55, flow 0.98, retraction 1.0 mm, z-hop 0.4 mm
-- **normal PLA (hinge parts):** 210 °C, bed 60, 4 walls, slow outer wall (60 mm/s) so the hinge gaps come out right
-- **supports:** OFF on sealed parts (wing, stab, fin). if something needs one, only paint a small support and NEVER let it touch a hinge or a hole. i learned that the hard way (see `docs/images/13_stab_L_where_to_paint_support.png`)
+## What’s next
 
-## Where it's at (Dec 1, 2026)
-
-- body, tail and wing are all printed. wing gets joined next with 8 keys and 16 screws
-- the elevators were squeaky and out of sync so i redesigned them (v8) with bigger gaps and glue windows. printed and glued now, check `docs/build-log.md`
-- the flight sim works with my dad's RadioLink and an ESP32
-- next up: join the wing, bench test the electronics, balance it, then first flight
-
-## Pictures
-
-real photos of the build are coming soon. for now here's the CAD and the stuff i checked.
-
-| | |
-|---|---|
-| ![exploded](docs/images/renders/2_exploded.png) | ![underside](docs/images/renders/3_underside.png) |
-| all the parts pulled apart | from underneath |
-| ![top](docs/images/renders/4_top_view.png) | ![pod](docs/images/pod_layout.png) |
-| top view | what goes in the science pod |
-| ![elevators](docs/images/12_smooth_elevators_old_vs_new.png) | ![tail v3](<docs/images/Tail v3 - dorsal ridge fix.png>) |
-| old vs new (v8) elevators, way bigger gaps | Tail v3 |
-| ![pegs](docs/images/tail_pegs.png) | ![nose](docs/images/nose_before_after.png) |
-| stab pegs | nose before / after |
-
-### wiring
-
-![electronics](docs/images/renders/5_electronics.png)
-
-the sim joystick wiring (RadioLink receiver to the ESP32, no resistors, power from 3V3):
-
-![sim wiring](electronics/sim-joystick/WIRING.png)
-
-## Onshape API keys
-
-`onshape.py` reads `ONSHAPE_ACCESS_KEY` / `ONSHAPE_SECRET_KEY` from the environment or from `cad/tools/onshape_keys.txt` (that file is git-ignored). don't ever commit your keys.
+Next I need to  check the electronics, and balance the plane. and adf the landing gear. The first flight is planned for Wednesday but we have some conflicts with some friends and stuff about coming and stuff so its either going to be wednesday friday or msot likely saturday. 
