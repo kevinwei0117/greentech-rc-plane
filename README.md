@@ -6,6 +6,16 @@ This is my 3D printed RC plane. I designed the plane myself, and the Onshape CAD
 
 I want to use the plane to carry a small science pod with an IR thermometer and GPS. It should record ground temperatures so I can make a heat map of a field. I’d also like to add a seed drop bay later. this is if the plane actually flys though
 
+## Pictures
+
+The Onshape link at the top opens my rough 3D model.
+
+![My Onshape model](docs/images/my-cad.png)
+
+There is no custom PCB in this project. I’m using store-bought boards and wiring them together.
+
+![Wiring schematic](docs/images/wiring.svg)
+
 ## What broke on v1
 
 The elevators on v1 squeaked and didn’t move together properly. I changed the design for v8 by making the gaps bigger and adding glue windows. I printed the new elevators and glued them on. I know its a lot of versions but it is becaues I kep tfindihgn erros inthe cad and also after some parts were done pritng ing I found internal supports beig put on the isnde and such. 

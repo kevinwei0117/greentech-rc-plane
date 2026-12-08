@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">GreenTech RC plane wiring</title>
+  <desc id="desc">Battery to ESC to motor, receiver connections to aileron, elevator and rudder servos, and ESC signal lead to receiver channel 3.</desc>
+  <defs>
+    <marker id="arrow-dark" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#344256"/></marker>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2878c8"/></marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #1d2939; }
+      .title { font-size: 30px; font-weight: 700; }
+      .subtitle { font-size: 16px; fill: #536273; }
+      .box { fill: #f7f9fc; stroke: #8795a8; stroke-width: 2; rx: 14; }
+      .power { font-size: 17px; font-weight: 650; }
+      .detail { font-size: 14px; fill: #526173; }
+      .channel { font-size: 15px; font-weight: 650; fill: #2878c8; }
+      .wire-label { font-size: 14px; font-weight: 600; }
+      .wire { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="1200" height="760" fill="#ffffff"/>
+  <text x="48" y="58" class="title">GreenTech RC plane wiring</text>
+  <text x="48" y="88" class="subtitle">Main flight controls · no custom PCB; store-bought parts connect by wire</text>
+
+  <!-- Main power path -->
+  <rect x="48" y="142" width="245" height="112" class="box"/>
+  <text x="170" y="184" text-anchor="middle" class="power">4S LiPo battery</text>
+  <text x="170" y="214" text-anchor="middle" class="detail">XT60 power lead</text>
+
+  <rect x="430" y="142" width="245" height="112" class="box"/>
+  <text x="552" y="184" text-anchor="middle" class="power">40 A ESC</text>
+  <text x="552" y="214" text-anchor="middle" class="detail">BEC powers receiver</text>
+
+  <rect x="870" y="142" width="275" height="112" class="box"/>
+  <text x="1007" y="184" text-anchor="middle" class="power">2218 brushless motor</text>
+  <text x="1007" y="214" text-anchor="middle" class="detail">3 motor wires · 10x4.5 prop</text>
+
+  <path d="M293 178 H430" class="wire" stroke="#d44b45" marker-end="url(#arrow-dark)"/>
+  <path d="M293 218 H430" class="wire" stroke="#344256" marker-end="url(#arrow-dark)"/>
+  <text x="361" y="164" text-anchor="middle" class="wire-label" fill="#d44b45">+ / −</text>
+
+  <path d="M675 165 H870" class="wire" stroke="#d44b45" marker-end="url(#arrow-dark)"/>
+  <path d="M675 198 H870" class="wire" stroke="#2878c8" marker-end="url(#arrow-dark)"/>
+  <path d="M675 231 H870" class="wire" stroke="#8c6db0" marker-end="url(#arrow-dark)"/>
+  <text x="772" y="145" text-anchor="middle" class="wire-label">3 phase wires</text>
+
+  <!-- Receiver and ESC lead -->
+  <rect x="430" y="346" width="245" height="130" class="box"/>
+  <text x="552" y="392" text-anchor="middle" class="power">RC receiver</text>
+  <text x="552" y="422" text-anchor="middle" class="detail">CH1 · CH2 · CH3 · CH4</text>
+  <text x="552" y="449" text-anchor="middle" class="detail">CH3 gets ESC signal lead</text>
+  <path d="M552 254 V346" class="wire" stroke="#2878c8" marker-end="url(#arrow-blue)"/>
+  <text x="570" y="303" class="wire-label" fill="#2878c8">ESC lead: signal + power + ground</text>
+
+  <!-- Channel outputs -->
+  <rect x="48" y="584" width="250" height="100" class="box"/>
+  <text x="173" y="626" text-anchor="middle" class="power">2 aileron servos</text>
+  <text x="173" y="654" text-anchor="middle" class="detail">CH1 through a Y-cable</text>
+
+  <rect x="430" y="584" width="245" height="100" class="box"/>
+  <text x="552" y="626" text-anchor="middle" class="power">Elevator servo</text>
+  <text x="552" y="654" text-anchor="middle" class="detail">CH2</text>
+
+  <rect x="870" y="584" width="275" height="100" class="box"/>
+  <text x="1007" y="626" text-anchor="middle" class="power">Rudder servo</text>
+  <text x="1007" y="654" text-anchor="middle" class="detail">CH4</text>
+
+  <path d="M430 382 H345 V518 H173 V584" class="wire" stroke="#2878c8" marker-end="url(#arrow-blue)"/>
+  <text x="330" y="500" class="channel">CH1 → Y-cable</text>
+  <path d="M552 476 V584" class="wire" stroke="#2878c8" marker-end="url(#arrow-blue)"/>
+  <text x="565" y="540" class="channel">CH2</text>
+  <path d="M675 412 H780 V518 H1007 V584" class="wire" stroke="#2878c8" marker-end="url(#arrow-blue)"/>
+  <text x="792" y="500" class="channel">CH4</text>
+
+  <text x="48" y="728" class="subtitle">This shows which parts connect. Check the connector polarity and receiver manual before plugging in.</text>
+</svg>
